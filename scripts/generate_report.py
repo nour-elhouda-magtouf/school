@@ -138,8 +138,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-En afficher moins
-
-
-
-
