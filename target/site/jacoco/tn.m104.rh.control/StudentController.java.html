@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StudentController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">school</a> &gt; <a href="index.source.html" class="el_package">tn.m104.rh.control</a> &gt; <span class="el_source">StudentController.java</span></div><h1>StudentController.java</h1><pre class="source lang-java linenums">package tn.m104.rh.control;
+
+import java.util.List;
+
+import io.swagger.v3.oas.annotations.Operation;
+import lombok.AllArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import tn.m104.rh.entity.Student;
+import tn.m104.rh.service.IStudentService;
+
+@RestController
+@AllArgsConstructor
+@RequestMapping(&quot;/student&quot;)
+@CrossOrigin(allowedHeaders=&quot;*&quot;,origins=&quot;*&quot;)
+public class StudentController {
+
+	private IStudentService studentService;
+
+
+	@PostMapping(&quot;/registerStudent&quot;)
+	public Student registerStudent(@RequestBody Student student) {
+
+<span class="nc" id="L24">		return studentService.registerStudent(student);</span>
+
+	}
+
+	@GetMapping(&quot;/listStudents&quot;)
+	public List &lt;Student&gt; getStudents() {
+
+<span class="nc" id="L31">		return studentService.getStudents();</span>
+
+	}
+	
+	@DeleteMapping(&quot;/deleteStudent&quot;)
+	public void deleteStudent(@RequestParam Integer id) {
+
+<span class="nc" id="L38">		 studentService.deleteStudent(id);</span>
+
+<span class="nc" id="L40">	}</span>
+	
+	@PutMapping(&quot;/updateStudent&quot;)
+	public Student updateStudent(@RequestBody Student student) {
+
+<span class="nc" id="L45">		 return studentService.updateStudent(student);</span>
+
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
