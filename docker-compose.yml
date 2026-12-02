@@ -1,0 +1,39 @@
+services:
+  postgresdb:
+    image: postgres:16
+    container_name: school-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: db_school
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d db_school"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app-backend:
+    image: nourmagtoufn/school:latest
+    container_name: school-backend
+    depends_on:
+      postgresdb:
+        condition: service_healthy
+    restart: on-failure
+    ports:
+      - "8089:8089"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgresdb:5432/db_school
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.PostgreSQLDialect
+
+volumes:
+  pgdata:
