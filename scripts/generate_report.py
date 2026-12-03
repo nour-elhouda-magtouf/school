@@ -2,9 +2,10 @@
 """Génère pipeline-report/index.html pour le pipeline backend (Spring Boot).
 
 Sources de données :
-  - API Jenkins (wfapi) : statut et durée de chaque stage
-  - target/surefire-reports : résultats des tests
-  - target/site/jacoco/jacoco.csv : couverture de code
+  - API Jenkins (wfapi)                : statut et durée de chaque stage
+  - target/surefire-reports            : résultats des tests
+  - target/site/jacoco/jacoco.csv      : couverture de code
+
 Utilise uniquement la bibliothèque standard Python.
 """
 import base64
@@ -23,13 +24,17 @@ STAGES = [
     ("SonarQube Analysis", "🔍", "Bugs, vulnérabilités et code smells."),
     ("Quality Gate", "✅", "Vérifie que le code respecte le seuil de qualité SonarQube."),
     ("Deploy to Nexus", "📦", "Publie le JAR sur Nexus (maven-releases)."),
+    ("Docker Build Image", "🐳", "Construit l'image Docker (tags : numéro de build + latest)."),
+    ("Docker Push Image", "🚀", "Pousse l'image sur Docker Hub."),
+    ("Deploy with Docker Compose", "🧩", "Déploie PostgreSQL et le backend avec docker compose."),
+    ("Smoke Test", "🩺", "Vérifie que l'application répond (/school/v3/api-docs)."),
 ]
 
 COLORS = {
-    "SUCCESS": "#2e7d32",
-    "FAILED": "#c62828",
-    "UNSTABLE": "#ef6c00",
-    "ABORTED": "#6d4c41",
+    "SUCCESS": "#2E7D32",
+    "FAILED": "#C62828",
+    "UNSTABLE": "#EF6C00",
+    "ABORTED": "#6D4C41",
     "NOT_EXECUTED": "#757575",
     "UNKNOWN": "#757575",
 }
@@ -111,21 +116,21 @@ def main():
 <html lang="fr"><head><meta charset="utf-8">
 <title>Pipeline Report #{html.escape(BUILD_NUMBER)}</title>
 <style>
- body {{ font-family: Arial, sans-serif; background:#f5f6f8; margin:0; padding:24px; }}
- h1 {{ margin:0 0 4px; }} .sub {{ color:#666; margin-bottom:20px; }}
- .kpis {{ display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; }}
- .kpi {{ background:#fff; padding:12px 20px; border-radius:8px; box-shadow:0 1px 3px #0002; }}
- .kpi b {{ display:block; font-size:22px; }}
- .card {{ background:#fff; padding:12px 16px; margin-bottom:10px; border-radius:8px; box-shadow:0 1px 3px #0002; }}
- .title {{ font-weight:bold; }} .desc {{ color:#555; margin:4px 0; }} .meta {{ font-size:13px; }}
+body {{ font-family: Arial, sans-serif; background:#f5f6f8; margin:0; padding:24px; }}
+h1 {{ margin:0 0 4px; }} .sub {{ color:#666; margin-bottom:20px; }}
+.kpis {{ display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap; }}
+.kpi {{ background:#fff; padding:12px 20px; border-radius:8px; box-shadow:0 1px 3px #0002; }}
+.kpi b {{ display:block; font-size:22px; }}
+.card {{ background:#fff; padding:12px 16px; margin-bottom:10px; border-radius:8px; box-shadow:0 1px 3px #0002; }}
+.title {{ font-weight:bold; }} .desc {{ color:#555; margin:4px 0; }} .meta {{ font-size:13px; }}
 </style></head><body>
-<h1>Pipeline Report &ndash; {html.escape(JOB_NAME)}</h1>
-<div class="sub">Build #{html.escape(BUILD_NUMBER)} &middot; commit {html.escape(GIT_SHORT)}</div>
+<h1>Pipeline Report – {html.escape(JOB_NAME)}</h1>
+<div class="sub">Build #{html.escape(BUILD_NUMBER)} · commit {html.escape(GIT_SHORT)}</div>
 <div class="kpis">
- <div class="kpi"><b>{total}</b>Tests</div>
- <div class="kpi"><b>{failed}</b>Échecs</div>
- <div class="kpi"><b>{skipped}</b>Ignorés</div>
- <div class="kpi"><b>{cov_txt}</b>Couverture JaCoCo</div>
+<div class="kpi"><b>{total}</b>Tests</div>
+<div class="kpi"><b>{failed}</b>Échecs</div>
+<div class="kpi"><b>{skipped}</b>Ignorés</div>
+<div class="kpi"><b>{cov_txt}</b>Couverture JaCoCo</div>
 </div>
 {''.join(cards)}
 </body></html>"""
